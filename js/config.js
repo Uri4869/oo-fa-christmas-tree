@@ -52,11 +52,12 @@ export const CONFIG = {
          */
         manifest: './images/manifest.json',
 
-        // 没有任何本地照片时的兜底示例图（来自 Unsplash）
+        // 没有自定义照片清单时显示的默认照片
         fallbackImages: [
-            'https://images.unsplash.com/photo-1543589077-47d81606c1bf?q=80&w=600',
-            'https://images.unsplash.com/photo-1576919228236-a097c32a5cd4?q=80&w=600',
-            'https://images.unsplash.com/photo-1512389142860-9c449e58a543?q=80&w=600',
+            './Image%20(30).jpg',
+            './Image%20(31).jpg',
+            './Image%20(32).jpg',
+            './Image%20(33).jpg',
         ],
     },
 
