@@ -6,7 +6,7 @@
  */
 import { composer, renderer } from './scene.js';
 
-const TITLE = 'Merry Christmas, O&O FA family!';
+const TITLE = ['Merry Christmas,', 'O&O FA Family'];
 const WATERMARK = 'github.com/Timo8848/gesture-Christmas_tree-3d_with_photo';
 
 /**
@@ -70,11 +70,14 @@ function drawTitle(ctx, width, height) {
     ctx.font = `400 ${size}px Cinzel, "Times New Roman", serif`;
     ctx.letterSpacing = `${Math.round(6 * scale)}px`;
 
-    const gradient = ctx.createLinearGradient(0, 60 * scale, 0, 60 * scale + size);
-    gradient.addColorStop(0, '#ffffff');
-    gradient.addColorStop(1, '#eebb66');
-    ctx.fillStyle = gradient;
-    ctx.fillText(TITLE, width / 2, (60 + 52) * scale);
+    TITLE.forEach((line, index) => {
+        const top = (60 + index * 62) * scale;
+        const gradient = ctx.createLinearGradient(0, top, 0, top + size);
+        gradient.addColorStop(0, '#ffffff');
+        gradient.addColorStop(1, '#eebb66');
+        ctx.fillStyle = gradient;
+        ctx.fillText(line, width / 2, top + size);
+    });
 
     ctx.shadowBlur = 0;
     ctx.letterSpacing = '0px';
